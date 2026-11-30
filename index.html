@@ -44,7 +44,7 @@ undangan, jangan mengubah bagian logika halaman.
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Chalisa+Oktavia:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script src="https://c.webfontfree.com/c.js?f=ChalisaOktavia" type="text/javascript"></script>
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -58,7 +58,7 @@ undangan, jangan mengubah bagian logika halaman.
                         gold: { light:'#F3E5AB', champagne:'#E8D296', DEFAULT:'#D4AF37', antique:'#C5A059', dark:'#9A7B3E' }
                     },
                     fontFamily: {
-                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        editorial: ['"ChalisaOktavia"', 'serif'],
                         monogram: ['"Cinzel"', 'serif'],
                         script: ['"ChalisaOktavia"', '"Chalisa Oktavia"', 'cursive'],
                         sans: ['"Plus Jakarta Sans"', 'sans-serif']
@@ -108,7 +108,7 @@ undangan, jangan mengubah bagian logika halaman.
             align-items: center;
             justify-content: center;
             padding: clamp(56px, 9vw, 80px) 20px;
-            background-color: #52131E;
+            background-color: #3D0C17;
             background-image: url('BMaroon.jpg');
             background-size: cover;
             background-position: center;
@@ -196,7 +196,7 @@ undangan, jangan mengubah bagian logika halaman.
             font-size: 11px;
             line-height: 1.55;
             font-weight: 500;
-            color: var(--quote-text-color, #FAF6F0);
+            color: var(--quote-text-color, #52131E);
             transform: translate(4px, 8px); /* <-- UBAH DI SINI (kanan, bawah) */
         }
         .quote-content strong {
@@ -752,8 +752,8 @@ const CONFIG = {
 
         const q = CONFIG.quote;
         const qf = document.querySelector('.quote-frame');
-        qf.style.setProperty('--quote-text-color', q.textColor || '#FAF6F0');
-        qf.style.setProperty('--quote-source-color', q.sourceColor || '#E8D296');
+        qf.style.setProperty('--quote-text-color', q.textColor || '#52131E');
+        qf.style.setProperty('--quote-source-color', q.sourceColor || '#52131E');
         if (CONFIG.assets.countdownBackground) {
             const ov = CONFIG.assets.countdownOverlay ?? 0.4;
             $('countdown-section').style.backgroundImage = `linear-gradient(rgba(29, 4, 10, ${ov}), rgba(29, 4, 10, ${ov})), url('${CONFIG.assets.countdownBackground}')`;
