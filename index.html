@@ -7,19 +7,20 @@ paling bawah. Sebagian besar perubahan cukup dilakukan di bagian tersebut.
 
 Bagian yang bisa diedit:
 1. CONFIG.date / timezone / city : tanggal, zona waktu, dan kota.
-2. CONFIG.assets                 : foto latar, cover, logo inisial footer, dan musik.
+2. CONFIG.assets                 : foto latar, cover, PNG nama cover, logo inisial footer, dan musik.
 3. CONFIG.couple                 : nama, foto, dan data orang tua mempelai.
 4. CONFIG.families               : nama keluarga.
 5. CONFIG.cover dan CONFIG.hero  : tulisan pada halaman pembuka.
 6. CONFIG.quote                  : foto latar, bingkai PNG, dan warna teks quote.
    CONFIG.theme.coupleBackground  : foto latar slide Mempelai (kosong = tekstur krem).
    CONFIG.theme.eventsBackground  : foto latar slide Rangkaian Acara.
+   CONFIG.theme.storyBackground   : foto latar slide Our Love Story.
    CONFIG.theme.giftBackground    : foto latar slide Tanda Kasih.
    CONFIG.theme.galleryBackground : foto latar slide Galeri.
    CONFIG.theme.rsvpBackground    : foto latar slide RSVP.
    CONFIG.theme.footerBackground  : foto latar bagian penutup (paling bawah).
 7. CONFIG.events                 : waktu, tempat, alamat, dan link peta acara.
-8. CONFIG.story                  : kisah perjalanan pasangan.
+8. CONFIG.story                  : kisah perjalanan pasangan (Our Love Story).
 9. CONFIG.gallery                : daftar foto galeri.
 10. CONFIG.banks                 : informasi rekening.
 11. CONFIG.falling                : pengaturan bunga berjatuhan.
@@ -41,7 +42,31 @@ undangan, jangan mengubah bagian logika halaman.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
+
+    <!--
+      WHATSAPP LINK PREVIEW / OPEN GRAPH
+      GANTI USERNAME dan NAMA-REPOSITORY dengan alamat GitHub Pages milikmu.
+      Contoh: https://onesstudio.github.io/undangan-annisa/
+      Gambar preview harus tersedia publik di lokasi yang ditulis pada og:image.
+      Gunakan gambar landscape 1200 x 630 px (JPG/PNG).
+    -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Makna Studio">
+    <meta property="og:title" content="The Wedding of Safriwaliadi &amp; Annisa">
+    <meta property="og:description" content="Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dan memberikan doa restu pada pernikahan Safriwaliadi &amp; Annisa.">
+    <meta property="og:url" content="https://amazvertu1001.github.io/S.and.A/">
+    <meta property="og:image" content="https://amazvertu1001.github.io/S.and.A/WA.jpg">
+    <meta property="og:image:secure_url" content="https://amazvertu1001.github.io/S.and.A/WA.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Wedding of Safriwaliadi &amp; Annisa">
+    <meta name="twitter:description" content="Undangan pernikahan Safriwaliadi &amp; Annisa. Kami menantikan kehadiran dan doa restu Anda.">
+    <meta name="twitter:image" content="https://USERNAME.github.io/NAMA-REPOSITORY/depan.jpeg">
+
     <title>The Wedding of Safriwaliadi &amp; Annisa</title>
+    <link rel="icon" type="image/png" href="SA.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +152,7 @@ undangan, jangan mengubah bagian logika halaman.
             overflow: hidden;
         }
 
-        /* NAMA MEMPELAI COVER — font Chalisa Oktavia (cepat tampil tanpa blokir) */
+        /* AREA PNG NAMA MEMPELAI DI COVER */
         .cover-name-ring {
             width: min(100%, 440px);
             display: flex;
@@ -140,6 +165,16 @@ undangan, jangan mengubah bagian logika halaman.
             box-shadow: none;
             aspect-ratio: auto;
         }
+        .cover-name-png {
+            width: var(--cover-name-width, 280px);
+            max-width: 85%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .35));
+        }
+        /* Cadangan teks jika file PNG belum diunggah */
         .cover-script-names {
             width: 100%;
             margin: 0;
@@ -179,16 +214,16 @@ undangan, jangan mengubah bagian logika halaman.
             .cover-script-names .groom-name { font-size: 44px; }
         }
 
-        /* QUOTE: latar belakang + bingkai PNG tepat di tengah */
+        /* QUOTE: latar belakang + bingkai PNG lingkaran tepat di tengah */
         .quote-frame {
             position: relative;
-            width: min(100%, 420px);
-            aspect-ratio: 4 / 3.4;
+            width: min(100%, 400px);
+            aspect-ratio: 1 / 1;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 36px 54px;
+            padding: 58px 72px;
             --quote-text-color: #52131E;
             --quote-source-color: #52131E;
         }
@@ -208,14 +243,14 @@ undangan, jangan mengubah bagian logika halaman.
             position: relative;
             z-index: 1;
             width: 100%;
-            max-width: 265px;
+            max-width: 190px;
             text-align: center;
-            font-size: 11px;
-            line-height: 1.55;
+            font-size: 10.5px;
+            line-height: 1.48;
             font-weight: 500;
             color: var(--quote-text-color, #52131E) !important;
             -webkit-text-fill-color: var(--quote-text-color, #52131E);
-            transform: translate(4px, 8px); /* <-- UBAH DI SINI (kanan, bawah) */
+            transform: translate(0px, 0px);
         }
         .quote-content span,
         .quote-content strong {
@@ -224,11 +259,24 @@ undangan, jangan mengubah bagian logika halaman.
         }
         .quote-content strong {
             display: block;
-            margin-top: 8px;
-            font-size: 11px;
-            letter-spacing: .05em;
+            margin-top: 6px;
+            font-size: 10.5px;
+            letter-spacing: .04em;
         }
-        @media (min-width: 640px) { .quote-content { font-size: 13px; } }
+        @media (min-width: 640px) {
+            .quote-frame {
+                width: min(100%, 430px);
+                padding: 64px 78px;
+            }
+            .quote-content {
+                max-width: 210px;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+            .quote-content strong {
+                font-size: 11.5px;
+            }
+        }
 
         /* 4. ANIMASI DAN TRANSISI — slide masuk saat scroll naik & turun */
         html { scroll-snap-type: y proximity; }
@@ -245,7 +293,7 @@ undangan, jangan mengubah bagian logika halaman.
         .reveal.from-right { transform: translate3d(40px, 0, 0) scale(.97); }
         .reveal.active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 
-        /* GALERI DINAMIS (ukuran besar-kecil) */
+        /* GALERI DINAMIS (ukuran besar-kecil + foto terakhir memanjang penuh) */
         #gallery-grid { column-count: 2; column-gap: 10px; }
         @media (min-width: 640px) { #gallery-grid { column-count: 3; column-gap: 12px; } }
         .gallery-item {
@@ -257,6 +305,12 @@ undangan, jangan mengubah bagian logika halaman.
             cursor: zoom-in;
             position: relative;
             box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+        }
+        .gallery-item.gallery-last {
+            column-span: all;
+            aspect-ratio: 16 / 9;
+            margin-top: 2px;
+            margin-bottom: 0;
         }
         @media (min-width: 640px) { .gallery-item { margin-bottom: 12px; } }
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
@@ -317,10 +371,12 @@ undangan, jangan mengubah bagian logika halaman.
                 <p data-bind="cover.label" class="font-monogram text-[10px] sm:text-xs tracking-[0.35em] text-gold-champagne uppercase"></p>
             </div>
 
-            <div class="z-10 my-auto">
-                <!-- NAMA MEMPELAI COVER: Chalisa Oktavia -->
+            <div class="z-10 my-auto w-full flex flex-col items-center justify-center">
+                <!-- SLOT UPLOAD PNG NAMA MEMPELAI COVER (atur nama file di CONFIG.assets.coverNameImage) -->
                 <div class="cover-name-ring">
-                    <h1 class="cover-script-names">
+                    <img id="cover-name-png" src="" alt="Safriwaliadi & Annisa" class="cover-name-png hidden">
+                    <!-- Cadangan otomatis jika file PNG belum diunggah -->
+                    <h1 id="cover-name-fallback" class="cover-script-names">
                         <span data-bind="couple.groom.nick" class="bride-name"></span>
                         <span class="cover-ampersand">&amp;</span>
                         <span data-bind="couple.bride.nick" class="groom-name"></span>
@@ -417,7 +473,21 @@ undangan, jangan mengubah bagian logika halaman.
             <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
         </section>
 
-        <!-- 7. GALERI FOTO (17 SLOT) -->
+        <!-- 7. OUR LOVE STORY (DI ATAS GALERI) -->
+        <section id="love-story" class="velvet-texture px-5 sm:px-12 py-16 sm:py-24 border-t border-gold/30">
+            <div class="max-w-xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <p class="font-monogram text-[10px] tracking-[0.35em] text-gold-champagne uppercase">Journey of Love</p>
+                    <h2 class="font-script text-5xl sm:text-6xl text-ivory-100 mt-1 font-normal">Our Love Story</h2>
+                    <div class="w-12 h-[1px] bg-gold/45 mx-auto mt-3"></div>
+                </div>
+
+                <!-- Timeline Vertikal -->
+                <div class="relative pl-6 sm:pl-8 border-l border-gold/40 space-y-7" id="story-list"></div>
+            </div>
+        </section>
+
+        <!-- 8. GALERI FOTO (17 SLOT) -->
         <section id="gallery-section" class="velvet-texture px-5 sm:px-12 py-16 sm:py-24 border-t border-gold/30">
             <div class="text-center mb-10 reveal">
                 <p class="font-monogram text-[10px] tracking-[0.35em] text-gold-champagne uppercase">Captured Moments</p>
@@ -427,7 +497,7 @@ undangan, jangan mengubah bagian logika halaman.
             <div id="gallery-grid"></div>
         </section>
 
-        <!-- 8. TANDA KASIH -->
+        <!-- 9. TANDA KASIH -->
         <section id="wedding-gift" class="paper-texture text-burgundy-900 px-5 sm:px-12 py-16 sm:py-24 text-center">
             <div class="max-w-lg mx-auto reveal">
                 <p class="font-monogram text-[10px] tracking-[0.35em] text-gold-dark uppercase">Wedding Gift</p>
@@ -437,7 +507,7 @@ undangan, jangan mengubah bagian logika halaman.
             </div>
         </section>
 
-        <!-- 9. RSVP -->
+        <!-- 10. RSVP -->
         <section id="rsvp" class="velvet-texture px-5 sm:px-12 py-16 sm:py-24 border-t border-gold/30">
             <div class="max-w-lg mx-auto reveal">
                 <div class="text-center mb-10">
@@ -485,14 +555,14 @@ undangan, jangan mengubah bagian logika halaman.
             </div>
         </section>
 
-        <!-- 10. FOOTER -->
+        <!-- 11. FOOTER -->
         <footer id="footer-section" class="bg-burgundy-950 text-center px-3 py-14 border-t border-gold/25">
             <p data-bind="closing.text" class="font-editorial italic text-sm sm:text-base text-ivory-200/90 max-w-md mx-auto leading-relaxed"></p>
             <p data-bind="closing.salam" class="font-monogram text-[10px] tracking-[0.25em] text-gold-champagne uppercase mt-4"></p>
 
             <!-- PNG INISIAL S&A (GANTI FILE DI CONFIG.assets.footerLogo) -->
             <div class="my-6 flex justify-center">
-                <img id="AS.png" src="AS.png" alt="AS.png" class="w-28 sm:w-32 h-auto object-contain mx-auto"
+                <img id="footer-logo" src="AS.png" alt="Logo Inisial" class="w-28 sm:w-32 h-auto object-contain mx-auto"
                      onerror="this.onerror=null;this.src='https://placehold.co/240x160/transparent/E8D296?text=S%26A'">
             </div>
 
@@ -544,6 +614,8 @@ const CONFIG = {
         coupleOverlay: 0.15,           // lapisan krem di atas foto: 0 = foto penuh, 0.8 = sangat pudar
         eventsBackground: 'D37.jpg',   // foto latar slide Rangkaian Acara; kosongkan '' untuk latar krem
         eventsOverlay: 0.15,
+        storyBackground: '11.jpg',     // foto latar slide Our Love Story
+        storyOverlay: 0.45,
         giftBackground: 'D37.jpg',     // foto latar slide Tanda Kasih; kosongkan '' untuk latar krem
         giftOverlay: 0.15,
         galleryBackground: '11.jpg',   // foto latar slide Galeri; kosongkan '' untuk latar marun bawaan
@@ -554,17 +626,19 @@ const CONFIG = {
         footerOverlay: 0.45
     },
 
-    // FOTO LATAR, COVER, LOGO INISIAL, DAN MUSIK
+    // FOTO LATAR, COVER, PNG NAMA COVER, LOGO INISIAL, DAN MUSIK
     assets: {
         music: 'Sezairi.mp3',
         coverBackground: '11.jpg',
         coverCard: 'COVER.jpg',
+        coverNameImage: 'nama-cover.png', // <--- NAMA FILE PNG NAMA MEMPELAI DI COVER (upload PNG dengan nama ini)
+        coverNameWidth: '280px',          // lebar PNG nama mempelai di cover
         heroPhoto: 'depan.jpeg',
         countdownBackground: 'Count.jpg',
         countdownOverlay: 0.7,
         countdownPosition: 'center 30%',
-        footerLogo: 'logo.png',        // PNG inisial S&A di footer (upload file dengan nama ini atau sesuaikan)
-        footerLogoWidth: '130px'       // lebar PNG inisial S&A
+        footerLogo: 'AS.png',             // PNG inisial S&A di footer
+        footerLogoWidth: '130px'          // lebar PNG inisial S&A
     },
 
     // EFEK BUNGA BERJATUHAN
@@ -611,7 +685,7 @@ const CONFIG = {
     quote: {
         background: '11.jpg',        // foto latar slide quote
         ringImage: 'NBingkai.png',   // bingkai PNG transparan; kosongkan '' untuk menonaktifkan
-        ringSize: '200%',            // skala bingkai PNG dari titik tengah
+        ringSize: '100%',            // skala bingkai PNG relatif wadah lingkaran (.quote-frame)
         textColor: '#52131E',        // warna teks ayat (maroon)
         sourceColor: '#52131E',      // warna keterangan surat (maroon)
         text: '“Dan diantara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tentram kepadanya, dan Dia menjadikan diantaramu rasa kasih dan sayang.”',
@@ -650,11 +724,28 @@ const CONFIG = {
         }
     ],
 
-    // KISAH PERJALANAN PASANGAN
+    // KISAH PERJALANAN PASANGAN (OUR LOVE STORY)
     story: [
-        { label: 'Awal Pertemuan',     title: 'Pertemuan Pertama', text: 'Pertemuan sederhana yang membawa kami pada percakapan hangat dan saling mengenal pribadi satu sama lain dengan penuh ketulusan.' },
-        { label: 'Khitbah & Komitmen', title: 'Mengikat Janji',    text: 'Dengan niat ibadah dan restu kedua orang tua, Safriwaliadi memantapkan hati meminang Annisa di hadapan keluarga besar.' },
-        { label: 'Desember 2026',      title: 'Menuju Pelaminan',  text: 'Dengan penuh rasa syukur, kami melangkah ke babak baru kehidupan untuk membangun rumah tangga yang sakinah, mawaddah, warahmah.' }
+        {
+            date: '05 Desember 2023',
+            title: 'Awal Pertemuan',
+            text: 'Percayalah tidak ada satu pun yang kebetulan di dunia ini. Semua telah tersusun rapi oleh Sang Pencipta. Berawal dari percakapan sederhana yang akhirnya tidak memiliki celah untuk terjerat.'
+        },
+        {
+            date: '12 Februari 2024',
+            title: 'Menjalani Hubungan',
+            text: 'Perjalanan cinta kami bukanlah tanpa ujian. Dihadapkan pada jarak yang memisahkan, banyak rintangan yang sudah kami lewati. Entah sudah berapa kali kami saling memaafkan dan kembali menguatkan.'
+        },
+        {
+            date: '20 Oktober 2026',
+            title: 'Lamaran',
+            text: 'Untuk menuju ke titik ini banyak rintangan yang sudah kami lewati. Untuk Abang, terima kasih sudah berjuang sejauh ini dan berjuang menabung sedikit demi sedikit. Lelaki hebat yang berusaha sendirian untuk mewujudkan niat baiknya.'
+        },
+        {
+            date: '21 Desember 2026',
+            title: 'Menikah',
+            text: 'Alhamdulillah kami sampai di titik ini dengan usaha dan kesabaran yang tak terhingga, kami memutuskan untuk mengikrarkan janji suci pernikahan. Percayalah, bukan karena bertemu baru berjodoh, tetapi karena berjodohlah kami dipertemukan.'
+        }
     ],
 
     // FOTO GALERI
@@ -667,7 +758,7 @@ const CONFIG = {
 
     // INFORMASI REKENING / TANDA KASIH
     banks: [
-        { bank: 'Danamon',  number: '003696755762',   display: '003696755762',   holder: 'Annisa Z' },
+        { bank: 'Danamon',   number: '003696755762',   display: '003696755762',   holder: 'Annisa Z' },
         { bank: 'Bank Aceh', number: '07002202621997', display: '07002202621997', holder: 'Annisa Z' }
     ],
 
@@ -744,6 +835,24 @@ const CONFIG = {
         if (CONFIG.assets.coverBackground) $('opening-cover').style.backgroundImage = `url('${CONFIG.assets.coverBackground}')`;
         if (CONFIG.assets.coverCard) $('cover-card').style.backgroundImage = `url('${CONFIG.assets.coverCard}')`;
 
+        // Pengaturan PNG Nama Mempelai pada Cover
+        const coverPng = $('cover-name-png');
+        const coverFallback = $('cover-name-fallback');
+        if (coverPng && CONFIG.assets.coverNameImage) {
+            if (CONFIG.assets.coverNameWidth) {
+                coverPng.style.setProperty('--cover-name-width', CONFIG.assets.coverNameWidth);
+            }
+            coverPng.onload = () => {
+                coverPng.classList.remove('hidden');
+                if (coverFallback) coverFallback.classList.add('hidden');
+            };
+            coverPng.onerror = () => {
+                coverPng.classList.add('hidden');
+                if (coverFallback) coverFallback.classList.remove('hidden');
+            };
+            coverPng.src = CONFIG.assets.coverNameImage;
+        }
+
         if (CONFIG.assets.heroPhoto) {
             $('hero').style.backgroundImage = `linear-gradient(rgba(18, 3, 8, .35), rgba(18, 3, 8, .5)), url('${CONFIG.assets.heroPhoto}')`;
         }
@@ -761,6 +870,7 @@ const CONFIG = {
         const T = CONFIG.theme;
         [['events',          T.eventsBackground,  T.eventsOverlay,  LIGHT],
          ['wedding-gift',    T.giftBackground,    T.giftOverlay,    LIGHT],
+         ['love-story',      T.storyBackground,   T.storyOverlay,   DARK],
          ['gallery-section', T.galleryBackground, T.galleryOverlay, DARK],
          ['rsvp',            T.rsvpBackground,    T.rsvpOverlay,    DARK],
          ['footer-section',  T.footerBackground,  T.footerOverlay,  DARK]
@@ -874,13 +984,42 @@ const CONFIG = {
             </div>`).join('');
     }
 
+    function renderStory() {
+        const container = $('story-list');
+        if (!container) return;
+        container.innerHTML = CONFIG.story.map((item, idx) => `
+            <div class="reveal relative" style="--reveal-delay:${idx * 0.1}s">
+                <!-- Titik Penanda Timeline -->
+                <span class="absolute -left-[31px] sm:-left-[39px] top-6 w-3.5 h-3.5 rounded-full bg-gold border-2 border-burgundy-950 shadow-[0_0_12px_rgba(212,175,55,0.75)]"></span>
+
+                <div class="bg-burgundy-950/65 backdrop-blur-sm border border-gold/30 rounded-2xl p-5 sm:p-7 shadow-lg text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="inline-block font-monogram text-[10px] tracking-[0.22em] text-gold-champagne uppercase bg-gold/15 border border-gold/30 px-3 py-1 rounded-full">
+                            ${esc(item.date || item.label || '')}
+                        </span>
+                    </div>
+                    <h3 class="font-editorial text-2xl sm:text-3xl text-gold-light font-medium mt-2 mb-2.5">
+                        ${esc(item.title)}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-ivory-100/85 font-light leading-relaxed">
+                        ${esc(item.text)}
+                    </p>
+                </div>
+            </div>`).join('');
+    }
+
     function renderGallery() {
         const ratios = ['3/4.4', '1/1', '4/5', '3/3.2', '3/5', '1/.8', '4/5.6', '1/1.15', '3/4'];
-        $('gallery-grid').innerHTML = CONFIG.gallery.map((src, i) => `
-            <div class="gallery-item reveal" style="aspect-ratio:${ratios[(i * 4 + (i % 3)) % ratios.length]};--reveal-delay:${(i % 3) * 0.08}s" data-lightbox="${esc(src)}" aria-label="Perbesar foto ${i + 1}">
+        $('gallery-grid').innerHTML = CONFIG.gallery.map((src, i) => {
+            const isLast = i === CONFIG.gallery.length - 1;
+            const extraClass = isLast ? ' gallery-last' : '';
+            const aspectStyle = isLast ? '' : `aspect-ratio:${ratios[(i * 4 + (i % 3)) % ratios.length]};`;
+            return `
+            <div class="gallery-item${extraClass} reveal" style="${aspectStyle}--reveal-delay:${(i % 3) * 0.08}s" data-lightbox="${esc(src)}" aria-label="Perbesar foto ${i + 1}">
                 <img src="${esc(src)}" alt="Galeri ${i + 1}" loading="lazy"
                      onerror="this.onerror=null;this.src='${placeholder(600, 700, 'Foto ' + (i + 1))}'">
-            </div>`).join('');
+            </div>`;
+        }).join('');
 
         document.querySelectorAll('[data-lightbox]').forEach((el) => {
             el.addEventListener('click', () => {
@@ -1134,6 +1273,7 @@ const CONFIG = {
         applyConfig();
         renderCouple();
         renderEvents();
+        renderStory();
         renderGallery();
         renderBanks();
         setupCountdown();
